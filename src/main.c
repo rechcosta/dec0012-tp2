@@ -2,6 +2,7 @@
 #include "../include/menus.h"
 #include "../include/viaturas.h"
 #include "../include/ocorrencias.h"
+#include "../include/arquivos.h"
 #include <stdio.h>
 #include <ctype.h>
 
@@ -20,7 +21,9 @@ int main() {
         op_menu_ocorrencias, op_menu_atendimentos,
         op_menu_exportacao, op_menu_saida;
 
-    // TODO: ler dados arquivos .bin
+    //* le os dados dos arquivos .bin
+    ler_dados_viaturas(&controle_viaturas);
+    ler_dados_ocorrencias(&controle_ocorrencias);
 
     u_int codigo_viatura;
     u_int codigo_ocorrencia;
@@ -255,6 +258,10 @@ int main() {
         }
 
     } while(op_menu_principal != 0);
+
+    //* salva os dados das listas encadeadas nos arquivos .bin
+    salvar_dados_viaturas(controle_viaturas.primeiro);
+    salvar_dados_ocorrencias(controle_ocorrencias.primeiro);
 
     //* apaga todos os nós alocados na heap, liberando para o SO
     liberar_lista_ocorrencias(&controle_ocorrencias);
