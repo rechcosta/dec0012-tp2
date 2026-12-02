@@ -1,11 +1,12 @@
 GCC = gcc
-LIMPAR = rm
+LIMPAR = rm -f
+CRIAR = mkdir -p
 SRC = ./src/
 INCLUDE = ./include/
 OBJETOS = ./objs/
 EXECUTAVEL = tp2
 
-all: $(SRC)main.c menus.o viaturas.o ocorrencias.o utils.o
+all: adicionar $(SRC)main.c menus.o viaturas.o ocorrencias.o utils.o
 	$(GCC) $(SRC)main.c \
 	$(OBJETOS)menus.o \
 	$(OBJETOS)viaturas.o \
@@ -27,3 +28,6 @@ utils.o: $(SRC)utils.c $(INCLUDE)utils.h
 
 remover:
 	$(LIMPAR) $(OBJETOS)*
+
+adicionar:
+	$(CRIAR) $(OBJETOS)
