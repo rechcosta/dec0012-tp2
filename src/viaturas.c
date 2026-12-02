@@ -11,25 +11,25 @@ void inicializar_lista_viaturas(controle_viatura_t *controle) {
 viatura_t criar_nova_viatura() {
     viatura_t viatura;
 
-    printf("tipo (carro/moto).....: ");
+    printf("Tipo (carro/moto).....: ");
     fgets(viatura.tipo, T_STR, stdin);
     retirar_enter(viatura.tipo);
     formatar_minuscula(viatura.tipo);
 
-    printf("fabricante............: ");
+    printf("Fabricante............: ");
     fgets(viatura.fabricante, T_STR, stdin);
     retirar_enter(viatura.fabricante);
     formatar_minuscula(viatura.fabricante);
 
-    printf("modelo................: ");
+    printf("Modelo................: ");
     fgets(viatura.modelo, T_STR, stdin);
     retirar_enter(viatura.modelo);
     formatar_minuscula(viatura.modelo);
 
-    printf("ano de fabricacao.....: ");
+    printf("Ano de fabricacao.....: ");
     scanf(" %u", &viatura.ano_fabricacao);
 
-    printf("valor.................: ");
+    printf("Valor.................: ");
     scanf(" %f", &viatura.valor);
     getchar();
 

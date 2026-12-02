@@ -11,17 +11,17 @@ void inicializar_lista_ocorrencias(controle_ocorrencia_t *controle) {
 ocorrencia_t criar_nova_ocorrencia() {
     ocorrencia_t ocorrencia;
 
-    printf("tipo..................: ");
+    printf("Tipo..................: ");
     fgets(ocorrencia.tipo, T_STR, stdin);
     retirar_enter(ocorrencia.tipo);
     formatar_minuscula(ocorrencia.tipo);
 
-    printf("data (dd/mm/aaaa).....: ");
+    printf("Data (dd/mm/aaaa).....: ");
     scanf("%u/%u/%u", &ocorrencia.data.dia,
          &ocorrencia.data.mes, &ocorrencia.data.ano);
     getchar();
 
-    printf("nome do declarante....: ");
+    printf("Nome do declarante....: ");
     fgets(ocorrencia.declarante, T_STR, stdin);
     retirar_enter(ocorrencia.declarante);
     formatar_minuscula(ocorrencia.declarante);
