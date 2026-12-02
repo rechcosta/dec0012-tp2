@@ -1,0 +1,7 @@
+enunciado.pdf
+objs/
+/tp2
+archives/bin/*.bin
+archives/relatorios/csv/*
+archives/relatorios/html/*
+!.gitkeep
