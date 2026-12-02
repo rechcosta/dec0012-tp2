@@ -4,14 +4,20 @@ CRIAR = mkdir -p
 SRC = ./src/
 INCLUDE = ./include/
 OBJETOS = ./objs/
+ARQUIVOS = ./archives/
+BIN = bin/
+RELATORIOS = relatorios/
+CSV = csv/
+HTML = html/
 EXECUTAVEL = tp2
 
-all: adicionar $(SRC)main.c menus.o viaturas.o ocorrencias.o utils.o
+all: adicionar $(SRC)main.c menus.o viaturas.o ocorrencias.o utils.o arquivos.o
 	$(GCC) $(SRC)main.c \
 	$(OBJETOS)menus.o \
 	$(OBJETOS)viaturas.o \
 	$(OBJETOS)ocorrencias.o \
 	$(OBJETOS)utils.o \
+	$(OBJETOS)arquivos.o \
 	-o $(EXECUTAVEL)
 
 menus.o: $(SRC)menus.c $(INCLUDE)menus.h
@@ -26,8 +32,14 @@ ocorrencias.o: $(SRC)ocorrencias.c $(INCLUDE)ocorrencias.h
 utils.o: $(SRC)utils.c $(INCLUDE)utils.h
 	$(GCC) -c $(SRC)utils.c -o $(OBJETOS)utils.o
 
+arquivos.o: $(SRC)arquivos.c $(INCLUDE)arquivos.h
+	$(GCC) -c $(SRC)arquivos.c -o $(OBJETOS)arquivos.o
+
 remover:
 	$(LIMPAR) $(OBJETOS)*
 
 adicionar:
-	$(CRIAR) $(OBJETOS)
+	$(CRIAR) $(OBJETOS) \
+	$(ARQUIVOS)$(BIN) \
+	$(ARQUIVOS)$(RELATORIOS)$(CSV) \
+	$(ARQUIVOS)$(RELATORIOS)$(HTML)
