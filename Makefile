@@ -11,13 +11,14 @@ CSV = csv/
 HTML = html/
 EXECUTAVEL = tp2
 
-all: adicionar $(SRC)main.c menus.o viaturas.o ocorrencias.o utils.o arquivos.o
+all: adicionar $(SRC)main.c menus.o viaturas.o ocorrencias.o utils.o arquivos.o relatorios.o
 	$(GCC) $(SRC)main.c \
 	$(OBJETOS)menus.o \
 	$(OBJETOS)viaturas.o \
 	$(OBJETOS)ocorrencias.o \
 	$(OBJETOS)utils.o \
 	$(OBJETOS)arquivos.o \
+	$(OBJETOS)relatorios.o \
 	-o $(EXECUTAVEL)
 
 menus.o: $(SRC)menus.c $(INCLUDE)menus.h
@@ -34,6 +35,9 @@ utils.o: $(SRC)utils.c $(INCLUDE)utils.h
 
 arquivos.o: $(SRC)arquivos.c $(INCLUDE)arquivos.h
 	$(GCC) -c $(SRC)arquivos.c -o $(OBJETOS)arquivos.o
+
+relatorios.o: $(SRC)relatorios.c $(INCLUDE)relatorios.h
+	$(GCC) -c $(SRC)relatorios.c -o $(OBJETOS)relatorios.o
 
 remover:
 	$(LIMPAR) $(OBJETOS)*

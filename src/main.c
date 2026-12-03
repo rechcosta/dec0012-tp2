@@ -3,6 +3,7 @@
 #include "../include/viaturas.h"
 #include "../include/ocorrencias.h"
 #include "../include/arquivos.h"
+#include "../include/relatorios.h"
 #include <stdio.h>
 #include <ctype.h>
 
