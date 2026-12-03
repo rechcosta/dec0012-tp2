@@ -41,8 +41,8 @@ void listar_viaturas_ativas(FILE *fp, no_viatura_t *no_viatura) {
     while(no_viatura){
         if(no_viatura->viatura.ativa){
             mostrar_dados_viatura(fp, no_viatura->viatura);
-            no_viatura = no_viatura->prox;
         }
+        no_viatura = no_viatura->prox;
     }
     
 }
@@ -53,8 +53,8 @@ void listar_viaturas_modelo(FILE *fp, no_viatura_t *no_viatura, char *modelo) {
     while(no_viatura){
         if(!strcmp(no_viatura->viatura.modelo, modelo)){
             mostrar_dados_viatura(fp, no_viatura->viatura);
-            no_viatura = no_viatura->prox;
         }
+        no_viatura = no_viatura->prox;
     }
 }
 
@@ -74,8 +74,8 @@ void listar_ocorrencias_atendidas(FILE *fp, no_ocorrencia_t *no_ocorrencia) {
     while(no_ocorrencia){
         if(no_ocorrencia->ocorrencia.atendida){
             mostrar_dados_ocorrencia(fp, no_ocorrencia->ocorrencia);
-            no_ocorrencia = no_ocorrencia->prox;
         }
+        no_ocorrencia = no_ocorrencia->prox;
     }
 }
 
@@ -85,8 +85,8 @@ void listar_ocorrencias_pendentes(FILE *fp, no_ocorrencia_t *no_ocorrencia) {
     while(no_ocorrencia){
         if(!no_ocorrencia->ocorrencia.atendida){
             mostrar_dados_ocorrencia(fp, no_ocorrencia->ocorrencia);
-            no_ocorrencia = no_ocorrencia->prox;
         }
+        no_ocorrencia = no_ocorrencia->prox;
     }
 }
 
@@ -96,8 +96,8 @@ void listar_ocorrencias_tipo(FILE *fp, no_ocorrencia_t *no_ocorrencia, char *tip
     while(no_ocorrencia){
         if(!strcmp(no_ocorrencia->ocorrencia.tipo, tipo)){
             mostrar_dados_ocorrencia(fp, no_ocorrencia->ocorrencia);
-            no_ocorrencia = no_ocorrencia->prox;
         }
+        no_ocorrencia = no_ocorrencia->prox;
     }
 }
 
@@ -105,10 +105,10 @@ void listar_atendimentos_viatura(FILE *fp, no_ocorrencia_t *no_ocorrencia, u_int
     cabecalho_ocorrencias(fp);
 
     while(no_ocorrencia){
-        if(no_ocorrencia->ocorrencia.codigo_viatura == codigo_viatura){
+        if(no_ocorrencia->ocorrencia.atendida && no_ocorrencia->ocorrencia.codigo_viatura == codigo_viatura){
             mostrar_dados_ocorrencia(fp, no_ocorrencia->ocorrencia);
-            no_ocorrencia = no_ocorrencia->prox;
         }
+        no_ocorrencia = no_ocorrencia->prox;
     }
 }
 
@@ -116,10 +116,10 @@ void listar_atendimentos_tipo(FILE *fp, no_ocorrencia_t *no_ocorrencia, char *ti
     cabecalho_ocorrencias(fp);
 
     while(no_ocorrencia){
-        if(!strcmp(no_ocorrencia->ocorrencia.tipo, tipo)){
+        if(no_ocorrencia->ocorrencia.atendida && !strcmp(no_ocorrencia->ocorrencia.tipo, tipo)){
             mostrar_dados_ocorrencia(fp, no_ocorrencia->ocorrencia);
-            no_ocorrencia = no_ocorrencia->prox;
         }
+        no_ocorrencia = no_ocorrencia->prox;
     }
 }
 
@@ -128,12 +128,13 @@ void listar_atendimentos_data(FILE *fp, no_ocorrencia_t *no_ocorrencia, data_t l
 
     u_int data_limite_inferior = data_para_numero(limite_inferior);
     u_int data_limite_superior = data_para_numero(limite_superior);
-    u_int data_no = data_para_numero(no_ocorrencia->ocorrencia.data);
 
     while(no_ocorrencia){
-        if(data_no >= data_limite_inferior && data_no <= data_limite_superior){
+        u_int data_no = data_para_numero(no_ocorrencia->ocorrencia.data);
+
+        if(data_no >= data_limite_inferior && data_no <= data_limite_superior && no_ocorrencia->ocorrencia.atendida){
             mostrar_dados_ocorrencia(fp, no_ocorrencia->ocorrencia);
-            no_ocorrencia = no_ocorrencia->prox;
         }
+        no_ocorrencia = no_ocorrencia->prox;
     }
 }
