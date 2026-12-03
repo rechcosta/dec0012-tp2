@@ -11,16 +11,16 @@ int main() {
     controle_viatura_t controle_viaturas;
     controle_ocorrencia_t controle_ocorrencias;
 
-    //* inicialização das listas
+    //* inicializacao das listas
     inicializar_lista_viaturas(&controle_viaturas);
     inicializar_lista_ocorrencias(&controle_ocorrencias);
 
-    //* menus
+    //* opcoes escolhidas em cada menu
     int op_menu_principal, op_menu_viaturas,
         op_menu_ocorrencias, op_menu_atendimentos,
         op_menu_exportacao, op_menu_saida;
 
-    //* le os dados dos arquivos .bin
+    //* carrega os arquivos .bin nas listas
     ler_dados_viaturas(&controle_viaturas);
     ler_dados_ocorrencias(&controle_ocorrencias);
 
@@ -411,13 +411,14 @@ int main() {
 
                     switch(op_menu_exportacao){
                         case 1:
-                            // TODO: exportar viaturas
+                            exportar_viaturas_html(controle_viaturas.primeiro);
                             break;
                         case 2:
-                            // TODO: exportar ocorrencias
+                            exportar_ocorrencias_html(controle_ocorrencias.primeiro);
                             break;
                         case 3:
-                            // TODO: exportar tudo
+                            exportar_viaturas_html(controle_viaturas.primeiro);
+                            exportar_ocorrencias_html(controle_ocorrencias.primeiro);
                             break;
                         case 0:
                             break;
@@ -442,11 +443,11 @@ int main() {
 
     } while(op_menu_principal != 0);
 
-    //* salva os dados das listas encadeadas nos arquivos .bin
+    //* salva as listas encadeadas nos arquivos .bin
     salvar_dados_viaturas(controle_viaturas.primeiro);
     salvar_dados_ocorrencias(controle_ocorrencias.primeiro);
 
-    //* apaga todos os nós alocados na heap, liberando para o SO
+    //* libera a memoria de todos os nos alocados na heap
     liberar_lista_ocorrencias(&controle_ocorrencias);
     liberar_lista_viaturas(&controle_viaturas);
 
