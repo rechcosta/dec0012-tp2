@@ -28,10 +28,12 @@ int main() {
 
     u_int codigo_viatura;
     u_int codigo_ocorrencia;
+    string tipo;
     viatura_t viatura;
     ocorrencia_t ocorrencia;
     no_viatura_t *no_viatura = NULL;
     no_ocorrencia_t *no_ocorrencia = NULL;
+    FILE *fp = NULL;
 
     do{
         op_menu_principal = menu_principal();
@@ -54,13 +56,43 @@ int main() {
                         printf("SUCESSO: Viatura cadastrada com codigo: %u.\n", viatura.codigo);
                         break;
                     case 2:
-                        // TODO: listar todas viaturas
+                        op_menu_saida = menu_saida();
+
+                        fp = abrir_saida(op_menu_saida);
+
+                        if(!fp) break;
+
+                        listar_todas_viaturas(fp, controle_viaturas.primeiro);
+
+                        fechar_saida(fp);
                         break;
                     case 3:
-                        // TODO: listar viaturas ativas
+                        op_menu_saida = menu_saida();
+
+                        fp = abrir_saida(op_menu_saida);
+
+                        if(!fp) break;
+
+                        listar_viaturas_ativas(fp, controle_viaturas.primeiro);
+
+                        fechar_saida(fp);
                         break;
                     case 4:
-                        // TODO: listar viaturas por modelo
+                        string modelo;
+                        printf("Informe o modelo.................: ");
+                        fgets(modelo, T_STR, stdin);
+                        retirar_enter(modelo);
+                        formatar_minuscula(modelo);
+
+                        op_menu_saida = menu_saida();
+
+                        fp = abrir_saida(op_menu_saida);
+
+                        if(!fp) break;
+
+                        listar_viaturas_modelo(fp, controle_viaturas.primeiro, modelo);
+
+                        fechar_saida(fp);
                         break;
                     case 5:
                         printf("Informe o codigo da viatura......: ");
@@ -82,7 +114,26 @@ int main() {
                         printf("SUCESSO: baixa realizada.\n");
                         break;
                     case 6:
-                        // TODO: consultar viatura
+                        printf("Informe o codigo da viatura......: ");
+                        scanf(" %u", &codigo_viatura);
+
+                        no_viatura = buscar_viatura(controle_viaturas.primeiro, codigo_viatura);
+
+                        if(!no_viatura){
+                            printf("ERRO: Viatura nao encontrada!\n");
+                            break;
+                        }
+
+                        op_menu_saida = menu_saida();
+
+                        fp = abrir_saida(op_menu_saida);
+
+                        if(!fp) break;
+                        
+                        cabecalho_viaturas(fp);
+                        mostrar_dados_viatura(fp, no_viatura->viatura);
+
+                        fechar_saida(fp);
                         break;
                     case 7:
                         printf("Informe o codigo da viatura......: ");
@@ -136,19 +187,75 @@ int main() {
                         printf("SUCESSO: Ocorrencia cadastrada com codigo: %u.\n", ocorrencia.codigo);
                         break;
                     case 2:
-                        // TODO: listar todas as ocorrencias
+                        op_menu_saida = menu_saida();
+
+                        fp = abrir_saida(op_menu_saida);
+
+                        if(!fp) break;
+
+                        listar_todas_ocorrencias(fp, controle_ocorrencias.primeiro);
+
+                        fechar_saida(fp);
                         break;
                     case 3:
-                        // TODO: listar ocorrencias atendidas
+                        op_menu_saida = menu_saida();
+
+                        fp = abrir_saida(op_menu_saida);
+
+                        if(!fp) break;
+
+                        listar_ocorrencias_atendidas(fp, controle_ocorrencias.primeiro);
+
+                        fechar_saida(fp);
                         break;
                     case 4:
-                        // TODO: listar ocorrencias pendentes
+                        op_menu_saida = menu_saida();
+
+                        fp = abrir_saida(op_menu_saida);
+
+                        if(!fp) break;
+
+                        listar_ocorrencias_pendentes(fp, controle_ocorrencias.primeiro);
+
+                        fechar_saida(fp);
                         break;
                     case 5:
-                        // TODO: consultar ocorrencia por codigo
+                        printf("Informe o codigo da ocorrencia......: ");
+                        scanf(" %u", &codigo_ocorrencia);
+
+                        no_ocorrencia = buscar_ocorrencia(controle_ocorrencias.primeiro, codigo_ocorrencia);
+
+                        if(!no_ocorrencia){
+                            printf("ERRO: Ocorrencia nao encontrada!\n");
+                            break;
+                        }
+
+                        op_menu_saida = menu_saida();
+
+                        fp = abrir_saida(op_menu_saida);
+
+                        if(!fp) break;
+
+                        cabecalho_ocorrencias(fp);
+                        mostrar_dados_ocorrencia(fp, no_ocorrencia->ocorrencia);
+
+                        fechar_saida(fp);
                         break;
                     case 6:
-                        // TODO: consultar ocorrencia por tipo
+                        printf("Informe o tipo......................: ");
+                        fgets(tipo, T_STR, stdin);
+                        retirar_enter(tipo);
+                        formatar_minuscula(tipo);
+
+                        op_menu_saida = menu_saida();
+
+                        fp = abrir_saida(op_menu_saida);
+
+                        if(!fp) break;
+
+                        listar_ocorrencias_tipo(fp, controle_ocorrencias.primeiro, tipo);
+
+                        fechar_saida(fp);
                         break;
                     case 7: 
                         printf("Informe o codigo da ocorrencia......: ");
@@ -211,13 +318,60 @@ int main() {
                         printf("SUCESSO: Ocorrencia cod:%u foi atendida pela viatura cod:%u.\n", no_ocorrencia->ocorrencia.codigo, no_ocorrencia->ocorrencia.codigo_viatura);
                         break;
                     case 2:
-                        // TODO: listar atendimentos por viatura
+                        printf("Informe o codigo da viatura......: ");
+                        scanf(" %u", &codigo_viatura);
+
+                         no_viatura = buscar_viatura(controle_viaturas.primeiro, codigo_viatura);
+
+                        if(!no_viatura){
+                            printf("ERRO: Viatura nao encontrada!\n");
+                            break;
+                        }
+
+                        op_menu_saida = menu_saida();
+
+                        fp = abrir_saida(op_menu_saida);
+
+                        if(!fp) break;
+
+                        listar_atendimentos_viatura(fp, controle_ocorrencias.primeiro, codigo_viatura);
+
+                        fechar_saida(fp);
                         break;
                     case 3:
-                        // TODO: listar atendimentos por tipo
+                        printf("Informe o tipo......................: ");
+                        fgets(tipo, T_STR, stdin);
+                        retirar_enter(tipo);
+                        formatar_minuscula(tipo);
+
+                        op_menu_saida = menu_saida();
+
+                        fp = abrir_saida(op_menu_saida);
+
+                        if(!fp) break;
+
+                        listar_atendimentos_tipo(fp, controle_ocorrencias.primeiro, tipo);
+
+                        fechar_saida(fp);
                         break;
                     case 4:
-                        // TODO: listar atendimentos por intervalo de data
+                        data_t limite_inferior, limite_superior;
+
+                        printf("Informe a data de inicio (dd/mm/aaaa).......: ");
+                        scanf("%u/%u/%u", &limite_inferior.dia, &limite_inferior.mes, &limite_inferior.ano);
+
+                        printf("Informe a data de fim (dd/mm/aaaa)..........: ");
+                        scanf("%u/%u/%u", &limite_superior.dia, &limite_superior.mes, &limite_superior.ano);
+
+                        op_menu_saida = menu_saida();
+
+                        fp = abrir_saida(op_menu_saida);
+
+                        if(!fp) break;
+
+                        listar_atendimentos_data(fp, controle_ocorrencias.primeiro, limite_inferior, limite_superior);
+
+                        fechar_saida(fp);
                         break;
                     case 0:
                         break;
