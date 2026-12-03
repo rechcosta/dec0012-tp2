@@ -8,7 +8,7 @@
 typedef unsigned int u_int; // tipo inteiro sem sinal
 typedef char string[T_STR];
 
-//* definição dos tipos de dados
+//* definicao dos tipos de dados
 
 typedef struct viatura {
     u_int codigo;
@@ -35,7 +35,7 @@ typedef struct ocorrencia {
     u_int codigo_viatura;
 } ocorrencia_t;
 
-//* definição dos nós
+//* definicao dos nos da lista encadeada
 
 typedef struct no_viatura {
     viatura_t viatura;
@@ -47,7 +47,7 @@ typedef struct no_ocorrencia {
     struct no_ocorrencia *prox;
 } no_ocorrencia_t;
 
-//* definição dos controles
+//* definicao dos controles (inicio da lista e proximo codigo)
 
 typedef struct controle_viatura {
     no_viatura_t *primeiro;
