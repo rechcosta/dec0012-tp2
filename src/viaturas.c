@@ -28,6 +28,7 @@ viatura_t criar_nova_viatura() {
 
     printf("Ano de fabricacao.....: ");
     scanf(" %u", &viatura.ano_fabricacao);
+    getchar();
 
     printf("Valor.................: ");
     scanf(" %f", &viatura.valor);
