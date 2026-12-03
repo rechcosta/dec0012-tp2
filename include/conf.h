@@ -8,8 +8,8 @@
 
 //* macros para os estados das ocorrencias
 
-#define STATUS_ATENDIDA "ATENDIDA"
-#define STATUS_PENDENTE "PENDENTE"
+#define SITUACAO_ATENDIDA "ATENDIDA"
+#define SITUACAO_PENDENTE "PENDENTE"
 
 //* macros para os caminhos dos arquivos .bin
 
