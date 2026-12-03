@@ -18,7 +18,7 @@ ocorrencia_t criar_nova_ocorrencia() {
 
     printf("Data (dd/mm/aaaa).....: ");
     scanf("%u/%u/%u", &ocorrencia.data.dia,
-         &ocorrencia.data.mes, &ocorrencia.data.ano);
+          &ocorrencia.data.mes, &ocorrencia.data.ano);
     getchar();
 
     printf("Nome do declarante....: ");

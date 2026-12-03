@@ -51,7 +51,7 @@ no_viatura_t *criar_novo_no_viatura(viatura_t viatura) {
 }
 
 void inserir_no_lista_viaturas(controle_viatura_t *controle, no_viatura_t *novo_no) {
-    novo_no->prox = controle->primeiro; 
+    novo_no->prox = controle->primeiro;
     controle->primeiro = novo_no;
 }
 

@@ -1,7 +1,18 @@
 #include "../include/utils.h"
 #include "../include/conf.h"
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+
+void limpar_tela() {
+    system("clear");
+}
+
+void pausar() {
+    printf("\nPressione Enter para continuar...");
+    getchar();
+}
 
 void formatar_minuscula(char *str) {
     for(int i = 0; i < strlen(str); i++){

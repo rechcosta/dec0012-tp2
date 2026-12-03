@@ -51,7 +51,7 @@ void ler_dados_viaturas(controle_viatura_t *controle) {
 
         if(!feof(fp)){
             no_viatura = criar_novo_no_viatura(viatura);
-     
+
             if(!ultimo){
                 controle->primeiro = no_viatura;
             } else {
@@ -88,7 +88,7 @@ void ler_dados_ocorrencias(controle_ocorrencia_t *controle) {
 
         if(!feof(fp)){
             no_ocorrencia = criar_novo_no_ocorrencia(ocorrencia);
-            
+
             if(!ultimo){
                 controle->primeiro = no_ocorrencia;
             } else {
@@ -115,7 +115,7 @@ FILE *abrir_saida(int opcao) {
     if(opcao == 2){
         string nome, caminho;
 
-        printf("Nome do arquivo (sem .csv)...: ");
+        printf("Informe o nome do arquivo (sem .csv)....: ");
         fgets(nome, T_STR, stdin);
         retirar_enter(nome);
 
@@ -124,7 +124,7 @@ FILE *abrir_saida(int opcao) {
         FILE *fp = fopen(caminho, "w");
 
         if(!fp){
-            printf("ERRO: Nao foi possivel criar: %s\n", caminho);
+            printf("ERRO: Nao foi possivel criar: %s!\n", caminho);
         }
         return fp;
     }

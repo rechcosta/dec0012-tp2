@@ -3,6 +3,8 @@
 
 #include "tipos.h"
 
+void limpar_tela();
+void pausar();
 void formatar_minuscula(char *str);
 void retirar_enter(char *str);
 char *mostrar_situacao_viatura(viatura_t viatura);

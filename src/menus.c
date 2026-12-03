@@ -1,14 +1,16 @@
 #include "../include/menus.h"
+#include "../include/utils.h"
 #include <stdio.h>
 
 int menu_principal() {
-    printf("\n===========================================================\n");
+    limpar_tela();
+    printf("==============================================================\n");
     printf("||                                                          ||\n");
     printf("||                    COMANDO DE POLICIA                    ||\n");
     printf("||          Sistema de Gerenciamento de Ocorrencias         ||\n");
     printf("||                                                          ||\n");
-    printf(" ============================================================\n\n");
-    printf("                    MENU PRINCIPAL                            \n");
+    printf("==============================================================\n\n");
+    printf("                        MENU PRINCIPAL\n");
     printf("--------------------------------------------------------------\n");
     printf("  [1]  Cadastro de Viaturas\n");
     printf("  [2]  Cadastro de Ocorrencias\n");
@@ -26,8 +28,9 @@ int menu_principal() {
 }
 
 int menu_viaturas() {
-    printf("\n============================================================\n");
-    printf("                     GESTAO DE VIATURAS                       \n");
+    limpar_tela();
+    printf("==============================================================\n");
+    printf("                      GESTAO DE VIATURAS\n");
     printf("==============================================================\n");
     printf("  [1]  Incluir nova viatura\n");
     printf("  [2]  Listar todas as viaturas\n");
@@ -48,8 +51,9 @@ int menu_viaturas() {
 }
 
 int menu_ocorrencias() {
-    printf("\n============================================================\n");
-    printf("                     GESTAO DE OCORRENCIAS                    \n");
+    limpar_tela();
+    printf("==============================================================\n");
+    printf("                    GESTAO DE OCORRENCIAS\n");
     printf("==============================================================\n");
     printf("  [1]  Incluir nova ocorrencia\n");
     printf("  [2]  Listar todas as ocorrencias\n");
@@ -70,8 +74,9 @@ int menu_ocorrencias() {
 }
 
 int menu_atendimentos() {
-    printf("\n============================================================\n");
-    printf("                 ATENDIMENTO DE OCORRENCIAS                   \n");
+    limpar_tela();
+    printf("==============================================================\n");
+    printf("                  ATENDIMENTO DE OCORRENCIAS\n");
     printf("==============================================================\n");
     printf("  [1]  Atender ocorrencia pendente\n");
     printf("  [2]  Listar atendimentos por viatura\n");
@@ -89,8 +94,9 @@ int menu_atendimentos() {
 }
 
 int menu_exportacao() {
-    printf("\n============================================================\n");
-    printf("                  EXPORTACAO DE DADOS (HTML)                  \n");
+    limpar_tela();
+    printf("==============================================================\n");
+    printf("                  EXPORTACAO DE DADOS (HTML)\n");
     printf("==============================================================\n");
     printf("  [1]  Exportar viaturas\n");
     printf("  [2]  Exportar ocorrencias\n");
@@ -107,7 +113,7 @@ int menu_exportacao() {
 }
 
 int menu_saida() {
-    printf("\n------------------------------------------------------------\n");
+    printf("\n--------------------------------------------------------------\n");
     printf("  Saida do relatorio:\n");
     printf("  [1]  Tela\n");
     printf("  [2]  Arquivo CSV\n");

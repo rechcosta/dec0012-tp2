@@ -7,11 +7,9 @@
 #include <stdio.h>
 #include <ctype.h>
 
-
 int main() {
     controle_viatura_t controle_viaturas;
     controle_ocorrencia_t controle_ocorrencias;
-
 
     //* inicialização das listas
     inicializar_lista_viaturas(&controle_viaturas);
@@ -39,377 +37,407 @@ int main() {
         op_menu_principal = menu_principal();
 
         switch(op_menu_principal){
-        case 1:
-            do{
-                op_menu_viaturas = menu_viaturas();
+            case 1:
+                do{
+                    op_menu_viaturas = menu_viaturas();
 
-                switch(op_menu_viaturas){
-                    case 1:
-                        viatura = criar_nova_viatura();
+                    switch(op_menu_viaturas){
+                        case 1:
+                            viatura = criar_nova_viatura();
 
-                        viatura.codigo = controle_viaturas.prox_codigo;
-                        controle_viaturas.prox_codigo += 1;
+                            viatura.codigo = controle_viaturas.prox_codigo;
+                            controle_viaturas.prox_codigo += 1;
 
-                        no_viatura = criar_novo_no_viatura(viatura);
-                        inserir_no_lista_viaturas(&controle_viaturas, no_viatura);
+                            no_viatura = criar_novo_no_viatura(viatura);
+                            inserir_no_lista_viaturas(&controle_viaturas, no_viatura);
 
-                        printf("SUCESSO: Viatura cadastrada com codigo: %u.\n", viatura.codigo);
-                        break;
-                    case 2:
-                        op_menu_saida = menu_saida();
-
-                        fp = abrir_saida(op_menu_saida);
-
-                        if(!fp) break;
-
-                        listar_todas_viaturas(fp, controle_viaturas.primeiro);
-
-                        fechar_saida(fp);
-                        break;
-                    case 3:
-                        op_menu_saida = menu_saida();
-
-                        fp = abrir_saida(op_menu_saida);
-
-                        if(!fp) break;
-
-                        listar_viaturas_ativas(fp, controle_viaturas.primeiro);
-
-                        fechar_saida(fp);
-                        break;
-                    case 4:
-                        string modelo;
-                        printf("Informe o modelo.................: ");
-                        fgets(modelo, T_STR, stdin);
-                        retirar_enter(modelo);
-                        formatar_minuscula(modelo);
-
-                        op_menu_saida = menu_saida();
-
-                        fp = abrir_saida(op_menu_saida);
-
-                        if(!fp) break;
-
-                        listar_viaturas_modelo(fp, controle_viaturas.primeiro, modelo);
-
-                        fechar_saida(fp);
-                        break;
-                    case 5:
-                        printf("Informe o codigo da viatura......: ");
-                        scanf(" %u", &codigo_viatura);
-
-                        no_viatura = buscar_viatura(controle_viaturas.primeiro, codigo_viatura);
-
-                        if(!no_viatura){
-                            printf("ERRO: Viatura nao encontrada!\n");
+                            printf("SUCESSO: Viatura cadastrada com codigo: %u.\n", viatura.codigo);
                             break;
-                        }
-                        if(!no_viatura->viatura.ativa){
-                            printf("ERRO: Viatura ja esta baixada!\n");
+                        case 2:
+                            op_menu_saida = menu_saida();
+
+                            fp = abrir_saida(op_menu_saida);
+
+                            if(!fp) break;
+
+                            listar_todas_viaturas(fp, controle_viaturas.primeiro);
+
+                            fechar_saida(fp);
                             break;
-                        }
+                        case 3:
+                            op_menu_saida = menu_saida();
 
-                        dar_baixa_viatura(no_viatura);
+                            fp = abrir_saida(op_menu_saida);
 
-                        printf("SUCESSO: baixa realizada.\n");
-                        break;
-                    case 6:
-                        printf("Informe o codigo da viatura......: ");
-                        scanf(" %u", &codigo_viatura);
+                            if(!fp) break;
 
-                        no_viatura = buscar_viatura(controle_viaturas.primeiro, codigo_viatura);
+                            listar_viaturas_ativas(fp, controle_viaturas.primeiro);
 
-                        if(!no_viatura){
-                            printf("ERRO: Viatura nao encontrada!\n");
+                            fechar_saida(fp);
                             break;
-                        }
+                        case 4:
+                            string modelo;
+                            printf("Informe o modelo........................: ");
+                            fgets(modelo, T_STR, stdin);
+                            retirar_enter(modelo);
+                            formatar_minuscula(modelo);
 
-                        op_menu_saida = menu_saida();
+                            op_menu_saida = menu_saida();
 
-                        fp = abrir_saida(op_menu_saida);
+                            fp = abrir_saida(op_menu_saida);
 
-                        if(!fp) break;
-                        
-                        cabecalho_viaturas(fp);
-                        mostrar_dados_viatura(fp, no_viatura->viatura);
+                            if(!fp) break;
 
-                        fechar_saida(fp);
-                        break;
-                    case 7:
-                        printf("Informe o codigo da viatura......: ");
-                        scanf(" %u", &codigo_viatura);
+                            listar_viaturas_modelo(fp, controle_viaturas.primeiro, modelo);
 
-                        no_viatura = buscar_viatura(controle_viaturas.primeiro, codigo_viatura);
-
-                        if(!no_viatura){
-                            printf("ERRO: Viatura nao encontrada!\n");
+                            fechar_saida(fp);
                             break;
-                        }
+                        case 5:
+                            printf("Informe o codigo da viatura.............: ");
+                            scanf(" %u", &codigo_viatura);
+                            getchar();
 
-                        char confirmacao;
-                        printf("Deseja excluir a viatura e todas ocorrencias vinculadas? (s/n): ");
-                        scanf(" %c", &confirmacao);
-                        confirmacao = tolower(confirmacao);
+                            no_viatura = buscar_viatura(controle_viaturas.primeiro, codigo_viatura);
 
-                        if(confirmacao != 's'){
-                            printf("AVISO: Exclusao cancelada!\n");
+                            if(!no_viatura){
+                                printf("ERRO: Viatura nao encontrada!\n");
+                                break;
+                            }
+                            if(!no_viatura->viatura.ativa){
+                                printf("ERRO: Viatura ja esta baixada!\n");
+                                break;
+                            }
+
+                            dar_baixa_viatura(no_viatura);
+
+                            printf("SUCESSO: Baixa realizada.\n");
                             break;
-                        }
+                        case 6:
+                            printf("Informe o codigo da viatura.............: ");
+                            scanf(" %u", &codigo_viatura);
+                            getchar();
 
-                        remover_no_codigo_viatura_lista_ocorrencias(&controle_ocorrencias, codigo_viatura);
-                        remover_no_lista_viaturas(&controle_viaturas, codigo_viatura);
+                            no_viatura = buscar_viatura(controle_viaturas.primeiro, codigo_viatura);
 
-                        printf("SUCESSO: Viatura e ocorrencias vinculadas removidas.\n");
-                        break;
-                    case 0:
-                        break;
-                    default:
-                        printf("ERRO: Opcao invalida!\n");
-                }
+                            if(!no_viatura){
+                                printf("ERRO: Viatura nao encontrada!\n");
+                                break;
+                            }
 
-            } while(op_menu_viaturas != 0);
-            break;
+                            op_menu_saida = menu_saida();
 
-        case 2:
-            do{
-                op_menu_ocorrencias = menu_ocorrencias();
+                            fp = abrir_saida(op_menu_saida);
 
-                switch(op_menu_ocorrencias){
-                    case 1:
-                        ocorrencia = criar_nova_ocorrencia();
+                            if(!fp) break;
 
-                        ocorrencia.codigo = controle_ocorrencias.prox_codigo;
-                        controle_ocorrencias.prox_codigo += 1;
+                            cabecalho_viaturas(fp);
+                            mostrar_dados_viatura(fp, no_viatura->viatura);
 
-                        no_ocorrencia = criar_novo_no_ocorrencia(ocorrencia);
-                        inserir_no_lista_ocorrencias(&controle_ocorrencias, no_ocorrencia);
-
-                        printf("SUCESSO: Ocorrencia cadastrada com codigo: %u.\n", ocorrencia.codigo);
-                        break;
-                    case 2:
-                        op_menu_saida = menu_saida();
-
-                        fp = abrir_saida(op_menu_saida);
-
-                        if(!fp) break;
-
-                        listar_todas_ocorrencias(fp, controle_ocorrencias.primeiro);
-
-                        fechar_saida(fp);
-                        break;
-                    case 3:
-                        op_menu_saida = menu_saida();
-
-                        fp = abrir_saida(op_menu_saida);
-
-                        if(!fp) break;
-
-                        listar_ocorrencias_atendidas(fp, controle_ocorrencias.primeiro);
-
-                        fechar_saida(fp);
-                        break;
-                    case 4:
-                        op_menu_saida = menu_saida();
-
-                        fp = abrir_saida(op_menu_saida);
-
-                        if(!fp) break;
-
-                        listar_ocorrencias_pendentes(fp, controle_ocorrencias.primeiro);
-
-                        fechar_saida(fp);
-                        break;
-                    case 5:
-                        printf("Informe o codigo da ocorrencia......: ");
-                        scanf(" %u", &codigo_ocorrencia);
-
-                        no_ocorrencia = buscar_ocorrencia(controle_ocorrencias.primeiro, codigo_ocorrencia);
-
-                        if(!no_ocorrencia){
-                            printf("ERRO: Ocorrencia nao encontrada!\n");
+                            fechar_saida(fp);
                             break;
-                        }
+                        case 7:
+                            printf("Informe o codigo da viatura.............: ");
+                            scanf(" %u", &codigo_viatura);
+                            getchar();
 
-                        op_menu_saida = menu_saida();
+                            no_viatura = buscar_viatura(controle_viaturas.primeiro, codigo_viatura);
 
-                        fp = abrir_saida(op_menu_saida);
+                            if(!no_viatura){
+                                printf("ERRO: Viatura nao encontrada!\n");
+                                break;
+                            }
 
-                        if(!fp) break;
+                            char confirmacao;
+                            printf("Deseja excluir a viatura e todas ocorrencias vinculadas? (s/n): ");
+                            scanf(" %c", &confirmacao);
+                            getchar();
+                            confirmacao = tolower(confirmacao);
 
-                        cabecalho_ocorrencias(fp);
-                        mostrar_dados_ocorrencia(fp, no_ocorrencia->ocorrencia);
+                            if(confirmacao != 's'){
+                                printf("AVISO: Exclusao cancelada!\n");
+                                break;
+                            }
 
-                        fechar_saida(fp);
-                        break;
-                    case 6:
-                        printf("Informe o tipo......................: ");
-                        fgets(tipo, T_STR, stdin);
-                        retirar_enter(tipo);
-                        formatar_minuscula(tipo);
+                            remover_no_codigo_viatura_lista_ocorrencias(&controle_ocorrencias, codigo_viatura);
+                            remover_no_lista_viaturas(&controle_viaturas, codigo_viatura);
 
-                        op_menu_saida = menu_saida();
-
-                        fp = abrir_saida(op_menu_saida);
-
-                        if(!fp) break;
-
-                        listar_ocorrencias_tipo(fp, controle_ocorrencias.primeiro, tipo);
-
-                        fechar_saida(fp);
-                        break;
-                    case 7: 
-                        printf("Informe o codigo da ocorrencia......: ");
-                        scanf(" %u", &codigo_ocorrencia);
-
-                        no_ocorrencia = buscar_ocorrencia(controle_ocorrencias.primeiro, codigo_ocorrencia);
-
-                        if(!no_ocorrencia){
-                            printf("ERRO: Ocorrencia nao encontrada!\n");
+                            printf("SUCESSO: Viatura e ocorrencias vinculadas removidas.\n");
                             break;
-                        }
-
-                        remover_no_lista_ocorrencias(&controle_ocorrencias, codigo_ocorrencia);
-
-                        printf("SUCESSO: Ocorrencia removida.\n");
-                        break;
-                    case 0:
-                        break;
-                    default:
-                        printf("ERRO: Opcao invalida!\n");
-                }
-
-            } while(op_menu_ocorrencias != 0);
-            break;
-
-        case 3:
-            do{
-                op_menu_atendimentos = menu_atendimentos();
-
-                switch(op_menu_atendimentos){
-                    case 1:
-                        printf("Informe o codigo da ocorrencia......: ");
-                        scanf(" %u", &codigo_ocorrencia);
-
-                        printf("Informe o codigo da viatura......: ");
-                        scanf(" %u", &codigo_viatura);
-
-                        no_ocorrencia = buscar_ocorrencia(controle_ocorrencias.primeiro, codigo_ocorrencia);
-                        no_viatura = buscar_viatura(controle_viaturas.primeiro, codigo_viatura);
-
-                        if(!no_viatura){
-                            printf("ERRO: Viatura nao encontrada!\n");
+                        case 0:
                             break;
-                        }
-                        if(!no_viatura->viatura.ativa){
-                            printf("ERRO: Viatura nao esta ativa!\n");
+                        default:
+                            printf("ERRO: Opcao invalida!\n");
+                    }
+
+                    if(op_menu_viaturas != 0){
+                        pausar();
+                    }
+
+                } while(op_menu_viaturas != 0);
+                break;
+
+            case 2:
+                do{
+                    op_menu_ocorrencias = menu_ocorrencias();
+
+                    switch(op_menu_ocorrencias){
+                        case 1:
+                            ocorrencia = criar_nova_ocorrencia();
+
+                            ocorrencia.codigo = controle_ocorrencias.prox_codigo;
+                            controle_ocorrencias.prox_codigo += 1;
+
+                            no_ocorrencia = criar_novo_no_ocorrencia(ocorrencia);
+                            inserir_no_lista_ocorrencias(&controle_ocorrencias, no_ocorrencia);
+
+                            printf("SUCESSO: Ocorrencia cadastrada com codigo: %u.\n", ocorrencia.codigo);
                             break;
-                        }
-                        if(!no_ocorrencia){
-                            printf("ERRO: Ocorrencia nao encontrada!\n");
+                        case 2:
+                            op_menu_saida = menu_saida();
+
+                            fp = abrir_saida(op_menu_saida);
+
+                            if(!fp) break;
+
+                            listar_todas_ocorrencias(fp, controle_ocorrencias.primeiro);
+
+                            fechar_saida(fp);
                             break;
-                        }
-                        if(no_ocorrencia->ocorrencia.atendida){
-                            printf("ERRO: Ocorrencia ja esta atendida!\n");
+                        case 3:
+                            op_menu_saida = menu_saida();
+
+                            fp = abrir_saida(op_menu_saida);
+
+                            if(!fp) break;
+
+                            listar_ocorrencias_atendidas(fp, controle_ocorrencias.primeiro);
+
+                            fechar_saida(fp);
                             break;
-                        }
-                         
-                        atender_ocorrencia(no_ocorrencia, codigo_viatura);
+                        case 4:
+                            op_menu_saida = menu_saida();
 
-                        printf("SUCESSO: Ocorrencia cod:%u foi atendida pela viatura cod:%u.\n", no_ocorrencia->ocorrencia.codigo, no_ocorrencia->ocorrencia.codigo_viatura);
-                        break;
-                    case 2:
-                        printf("Informe o codigo da viatura......: ");
-                        scanf(" %u", &codigo_viatura);
+                            fp = abrir_saida(op_menu_saida);
 
-                         no_viatura = buscar_viatura(controle_viaturas.primeiro, codigo_viatura);
+                            if(!fp) break;
 
-                        if(!no_viatura){
-                            printf("ERRO: Viatura nao encontrada!\n");
+                            listar_ocorrencias_pendentes(fp, controle_ocorrencias.primeiro);
+
+                            fechar_saida(fp);
                             break;
-                        }
+                        case 5:
+                            printf("Informe o codigo da ocorrencia..........: ");
+                            scanf(" %u", &codigo_ocorrencia);
+                            getchar();
 
-                        op_menu_saida = menu_saida();
+                            no_ocorrencia = buscar_ocorrencia(controle_ocorrencias.primeiro, codigo_ocorrencia);
 
-                        fp = abrir_saida(op_menu_saida);
+                            if(!no_ocorrencia){
+                                printf("ERRO: Ocorrencia nao encontrada!\n");
+                                break;
+                            }
 
-                        if(!fp) break;
+                            op_menu_saida = menu_saida();
 
-                        listar_atendimentos_viatura(fp, controle_ocorrencias.primeiro, codigo_viatura);
+                            fp = abrir_saida(op_menu_saida);
 
-                        fechar_saida(fp);
-                        break;
-                    case 3:
-                        printf("Informe o tipo......................: ");
-                        fgets(tipo, T_STR, stdin);
-                        retirar_enter(tipo);
-                        formatar_minuscula(tipo);
+                            if(!fp) break;
 
-                        op_menu_saida = menu_saida();
+                            cabecalho_ocorrencias(fp);
+                            mostrar_dados_ocorrencia(fp, no_ocorrencia->ocorrencia);
 
-                        fp = abrir_saida(op_menu_saida);
+                            fechar_saida(fp);
+                            break;
+                        case 6:
+                            printf("Informe o tipo..........................: ");
+                            fgets(tipo, T_STR, stdin);
+                            retirar_enter(tipo);
+                            formatar_minuscula(tipo);
 
-                        if(!fp) break;
+                            op_menu_saida = menu_saida();
 
-                        listar_atendimentos_tipo(fp, controle_ocorrencias.primeiro, tipo);
+                            fp = abrir_saida(op_menu_saida);
 
-                        fechar_saida(fp);
-                        break;
-                    case 4:
-                        data_t limite_inferior, limite_superior;
+                            if(!fp) break;
 
-                        printf("Informe a data de inicio (dd/mm/aaaa).......: ");
-                        scanf("%u/%u/%u", &limite_inferior.dia, &limite_inferior.mes, &limite_inferior.ano);
+                            listar_ocorrencias_tipo(fp, controle_ocorrencias.primeiro, tipo);
 
-                        printf("Informe a data de fim (dd/mm/aaaa)..........: ");
-                        scanf("%u/%u/%u", &limite_superior.dia, &limite_superior.mes, &limite_superior.ano);
+                            fechar_saida(fp);
+                            break;
+                        case 7:
+                            printf("Informe o codigo da ocorrencia..........: ");
+                            scanf(" %u", &codigo_ocorrencia);
+                            getchar();
 
-                        op_menu_saida = menu_saida();
+                            no_ocorrencia = buscar_ocorrencia(controle_ocorrencias.primeiro, codigo_ocorrencia);
 
-                        fp = abrir_saida(op_menu_saida);
+                            if(!no_ocorrencia){
+                                printf("ERRO: Ocorrencia nao encontrada!\n");
+                                break;
+                            }
 
-                        if(!fp) break;
+                            remover_no_lista_ocorrencias(&controle_ocorrencias, codigo_ocorrencia);
 
-                        listar_atendimentos_data(fp, controle_ocorrencias.primeiro, limite_inferior, limite_superior);
+                            printf("SUCESSO: Ocorrencia removida.\n");
+                            break;
+                        case 0:
+                            break;
+                        default:
+                            printf("ERRO: Opcao invalida!\n");
+                    }
 
-                        fechar_saida(fp);
-                        break;
-                    case 0:
-                        break;
-                    default:
-                        printf("ERRO: Opcao invalida!\n");
-                }
+                    if(op_menu_ocorrencias != 0){
+                        pausar();
+                    }
 
-            } while(op_menu_atendimentos != 0);
-            break;
+                } while(op_menu_ocorrencias != 0);
+                break;
 
-        case 4: 
-            do{
-                op_menu_exportacao = menu_exportacao();
+            case 3:
+                do{
+                    op_menu_atendimentos = menu_atendimentos();
 
-                switch(op_menu_exportacao){
-                    case 1:
-                        // TODO: exportar viaturas
-                        break;
-                    case 2:
-                        // TODO: exportar ocorrencias
-                        break;
-                    case 3:
-                        // TODO: exportar tudo
-                        break;
-                    case 0:
-                        break;
-                    default:
-                        printf("ERRO: Opcao invalida!\n");
-                }
+                    switch(op_menu_atendimentos){
+                        case 1:
+                            printf("Informe o codigo da ocorrencia..........: ");
+                            scanf(" %u", &codigo_ocorrencia);
+                            getchar();
 
-            } while(op_menu_exportacao != 0);
-            break;
-            
-        case 0:
-            break;
+                            printf("Informe o codigo da viatura.............: ");
+                            scanf(" %u", &codigo_viatura);
+                            getchar();
 
-        default:
-            printf("ERRO: Opcao invalida!\n");
+                            no_ocorrencia = buscar_ocorrencia(controle_ocorrencias.primeiro, codigo_ocorrencia);
+                            no_viatura = buscar_viatura(controle_viaturas.primeiro, codigo_viatura);
+
+                            if(!no_viatura){
+                                printf("ERRO: Viatura nao encontrada!\n");
+                                break;
+                            }
+                            if(!no_viatura->viatura.ativa){
+                                printf("ERRO: Viatura nao esta ativa!\n");
+                                break;
+                            }
+                            if(!no_ocorrencia){
+                                printf("ERRO: Ocorrencia nao encontrada!\n");
+                                break;
+                            }
+                            if(no_ocorrencia->ocorrencia.atendida){
+                                printf("ERRO: Ocorrencia ja esta atendida!\n");
+                                break;
+                            }
+
+                            atender_ocorrencia(no_ocorrencia, codigo_viatura);
+
+                            printf("SUCESSO: Ocorrencia codigo: %u foi atendida pela viatura codigo: %u.\n",
+                                   no_ocorrencia->ocorrencia.codigo,
+                                   no_ocorrencia->ocorrencia.codigo_viatura);
+                            break;
+                        case 2:
+                            printf("Informe o codigo da viatura.............: ");
+                            scanf(" %u", &codigo_viatura);
+                            getchar();
+
+                            no_viatura = buscar_viatura(controle_viaturas.primeiro, codigo_viatura);
+
+                            if(!no_viatura){
+                                printf("ERRO: Viatura nao encontrada!\n");
+                                break;
+                            }
+
+                            op_menu_saida = menu_saida();
+
+                            fp = abrir_saida(op_menu_saida);
+
+                            if(!fp) break;
+
+                            listar_atendimentos_viatura(fp, controle_ocorrencias.primeiro, codigo_viatura);
+
+                            fechar_saida(fp);
+                            break;
+                        case 3:
+                            printf("Informe o tipo..........................: ");
+                            fgets(tipo, T_STR, stdin);
+                            retirar_enter(tipo);
+                            formatar_minuscula(tipo);
+
+                            op_menu_saida = menu_saida();
+
+                            fp = abrir_saida(op_menu_saida);
+
+                            if(!fp) break;
+
+                            listar_atendimentos_tipo(fp, controle_ocorrencias.primeiro, tipo);
+
+                            fechar_saida(fp);
+                            break;
+                        case 4:
+                            data_t limite_inferior, limite_superior;
+
+                            printf("Informe a data inicial (dd/mm/aaaa).....: ");
+                            scanf("%u/%u/%u", &limite_inferior.dia, &limite_inferior.mes, &limite_inferior.ano);
+                            getchar();
+
+                            printf("Informe a data final (dd/mm/aaaa).......: ");
+                            scanf("%u/%u/%u", &limite_superior.dia, &limite_superior.mes, &limite_superior.ano);
+                            getchar();
+
+                            op_menu_saida = menu_saida();
+
+                            fp = abrir_saida(op_menu_saida);
+
+                            if(!fp) break;
+
+                            listar_atendimentos_data(fp, controle_ocorrencias.primeiro, limite_inferior, limite_superior);
+
+                            fechar_saida(fp);
+                            break;
+                        case 0:
+                            break;
+                        default:
+                            printf("ERRO: Opcao invalida!\n");
+                    }
+
+                    if(op_menu_atendimentos != 0){
+                        pausar();
+                    }
+
+                } while(op_menu_atendimentos != 0);
+                break;
+
+            case 4:
+                do{
+                    op_menu_exportacao = menu_exportacao();
+
+                    switch(op_menu_exportacao){
+                        case 1:
+                            // TODO: exportar viaturas
+                            break;
+                        case 2:
+                            // TODO: exportar ocorrencias
+                            break;
+                        case 3:
+                            // TODO: exportar tudo
+                            break;
+                        case 0:
+                            break;
+                        default:
+                            printf("ERRO: Opcao invalida!\n");
+                    }
+
+                    if(op_menu_exportacao != 0){
+                        pausar();
+                    }
+
+                } while(op_menu_exportacao != 0);
+                break;
+
+            case 0:
+                break;
+
+            default:
+                printf("ERRO: Opcao invalida!\n");
+                pausar();
         }
 
     } while(op_menu_principal != 0);
