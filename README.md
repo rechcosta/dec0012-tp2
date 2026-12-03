@@ -1,10 +1,10 @@
 # Sistema de Gerenciamento de Ocorrências Policiais
 
-![C](https://img.shields.io/badge/C-00599C?style=flat&logo=c&logoColor=white)
-![GCC](https://img.shields.io/badge/GCC-A42E2B?style=flat&logo=gnu&logoColor=white)
-![Make](https://img.shields.io/badge/Make-427819?style=flat&logo=gnu&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/C-0D1117?style=for-the-badge&logo=c&logoColor=A8B9CC&labelColor=0D1117"><img src="https://img.shields.io/badge/C-FFFFFF?style=for-the-badge&logo=c&logoColor=00599C&labelColor=FFFFFF" alt="C"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/GCC-0D1117?style=for-the-badge&logo=gnu&logoColor=E0605B&labelColor=0D1117"><img src="https://img.shields.io/badge/GCC-FFFFFF?style=for-the-badge&logo=gnu&logoColor=A42E2B&labelColor=FFFFFF" alt="GCC"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Make-0D1117?style=for-the-badge&logo=gnu&logoColor=6D9F4F&labelColor=0D1117"><img src="https://img.shields.io/badge/Make-FFFFFF?style=for-the-badge&logo=gnu&logoColor=427819&labelColor=FFFFFF" alt="Make"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Linux-0D1117?style=for-the-badge&logo=linux&logoColor=FCC624&labelColor=0D1117"><img src="https://img.shields.io/badge/Linux-FFFFFF?style=for-the-badge&logo=linux&logoColor=000000&labelColor=FFFFFF" alt="Linux"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Git-0D1117?style=for-the-badge&logo=git&logoColor=F05032&labelColor=0D1117"><img src="https://img.shields.io/badge/Git-FFFFFF?style=for-the-badge&logo=git&logoColor=F05032&labelColor=FFFFFF" alt="Git"></picture>
 
 Trabalho Prático II da disciplina Linguagem de Programação I (DEC0012), UFSC
 
